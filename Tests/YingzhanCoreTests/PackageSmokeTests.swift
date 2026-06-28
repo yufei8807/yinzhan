@@ -1,8 +1,7 @@
-import XCTest
-@testable import YingzhanCore
+import YingzhanCore
 
-final class PackageSmokeTests: XCTestCase {
-    func testMediaCategoryHasChineseHomeLabel() {
-        XCTAssertEqual(MediaCategory.home.displayName, "首页")
+enum PackageSmokeTests {
+    static func run() {
+        TestSupport.expectEqual(MediaCategory.home.displayName, "首页", "home category label")
     }
 }

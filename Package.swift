@@ -6,7 +6,8 @@ let package = Package(
     platforms: [.macOS(.v14)],
     products: [
         .library(name: "YingzhanCore", targets: ["YingzhanCore"]),
-        .executable(name: "YingzhanApp", targets: ["YingzhanApp"])
+        .executable(name: "YingzhanApp", targets: ["YingzhanApp"]),
+        .executable(name: "YingzhanCoreTestRunner", targets: ["YingzhanCoreTestRunner"])
     ],
     targets: [
         .target(name: "YingzhanCore"),
@@ -14,9 +15,10 @@ let package = Package(
             name: "YingzhanApp",
             dependencies: ["YingzhanCore"]
         ),
-        .testTarget(
-            name: "YingzhanCoreTests",
-            dependencies: ["YingzhanCore"]
+        .executableTarget(
+            name: "YingzhanCoreTestRunner",
+            dependencies: ["YingzhanCore"],
+            path: "Tests/YingzhanCoreTests"
         )
     ]
 )
